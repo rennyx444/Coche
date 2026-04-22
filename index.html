@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliç Sant Jordi 🌹</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Petit+Formal+Script&display=swap" rel="stylesheet" />
+  
+</head>
+<body>
+
+<canvas id="petal-canvas"></canvas>
+
+<main>
+  <article class="card">
+
+    <div class="rose-wrap" aria-hidden="true">
+      <!-- Rosa SVG detallada -->
+      <svg class="rose-svg" viewBox="0 0 100 190" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="rg1" cx="50%" cy="60%" r="50%">
+            <stop offset="0%" stop-color="#f9b4bc"/>
+            <stop offset="60%" stop-color="#d63347"/>
+            <stop offset="100%" stop-color="#8b1a24"/>
+          </radialGradient>
+          <radialGradient id="rg2" cx="40%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#f07080"/>
+            <stop offset="100%" stop-color="#a82030"/>
+          </radialGradient>
+          <radialGradient id="rg3" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fcc0c8"/>
+            <stop offset="100%" stop-color="#d63347"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1e4020"/>
+            <stop offset="50%" stop-color="#3a7a32"/>
+            <stop offset="100%" stop-color="#2d5a27"/>
+          </linearGradient>
+        </defs>
+        <!-- Tallo -->
+        <path d="M50 185 C49 170 51 158 49 142 C48 128 51 115 50 100" stroke="url(#stemGrad)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <!-- Espinas -->
+        <path d="M49 160 Q40 155 38 148" stroke="#2d5a27" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M50 148 Q60 143 62 136" stroke="#2d5a27" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- Hoja grande izquierda -->
+        <path d="M49 140 C40 132 28 128 24 116 C28 113 38 118 45 125 C47 128 49 134 49 140Z" fill="#3a7a32"/>
+        <path d="M49 140 C44 130 36 122 28 118" stroke="#2a5c24" stroke-width=".7" fill="none" opacity=".6"/>
+        <path d="M42 134 C38 130 33 126 29 122" stroke="#2a5c24" stroke-width=".5" fill="none" opacity=".5"/>
+        <!-- Hoja derecha -->
+        <path d="M50 124 C60 114 74 112 78 100 C74 98 62 104 56 112 C53 116 51 120 50 124Z" fill="#2d5a27"/>
+        <path d="M50 124 C57 114 66 106 75 101" stroke="#1e4020" stroke-width=".7" fill="none" opacity=".6"/>
+        <!-- Sépalos -->
+        <path d="M50 100 C43 98 38 93 36 86 C42 86 47 91 50 100Z" fill="#2d5a27" opacity=".9"/>
+        <path d="M50 100 C57 98 62 93 64 86 C58 86 53 91 50 100Z" fill="#3a7a32" opacity=".85"/>
+        <path d="M50 98 C44 92 36 90 32 82 C38 80 47 87 50 98Z" fill="#4a9040" opacity=".7"/>
+        <path d="M50 98 C56 92 64 90 68 82 C62 80 53 87 50 98Z" fill="#3a7a32" opacity=".7"/>
+        <!-- Pétalos exteriores capa 1 -->
+        <path d="M50 86 C36 82 28 70 30 56 C34 54 42 62 46 72 C48 77 50 82 50 86Z" fill="url(#rg1)" opacity=".72"/>
+        <path d="M50 86 C64 82 72 70 70 56 C66 54 58 62 54 72 C52 77 50 82 50 86Z" fill="url(#rg1)" opacity=".72"/>
+        <path d="M50 86 C44 72 34 64 26 68 C24 74 34 82 44 84 C47 85 49 86 50 86Z" fill="url(#rg1)" opacity=".65" transform="rotate(-30 50 86)"/>
+        <path d="M50 86 C56 72 66 64 74 68 C76 74 66 82 56 84 C53 85 51 86 50 86Z" fill="url(#rg1)" opacity=".65" transform="rotate(30 50 86)"/>
+        <path d="M50 86 C50 70 46 56 50 46 C54 56 50 70 50 86Z" fill="#b02030" opacity=".5" transform="rotate(-10 50 86)"/>
+        <!-- Pétalos medios capa 2 -->
+        <path d="M50 82 C40 76 34 64 37 52 C42 52 48 64 50 76 C50 79 50 81 50 82Z" fill="url(#rg2)" opacity=".82"/>
+        <path d="M50 82 C60 76 66 64 63 52 C58 52 52 64 50 76 C50 79 50 81 50 82Z" fill="url(#rg2)" opacity=".82"/>
+        <path d="M50 82 C42 70 30 66 26 56 C30 50 42 58 48 70 C49 75 50 79 50 82Z" fill="#c0293a" opacity=".75" transform="rotate(-20 50 82)"/>
+        <path d="M50 82 C58 70 70 66 74 56 C70 50 58 58 52 70 C51 75 50 79 50 82Z" fill="#c0293a" opacity=".75" transform="rotate(20 50 82)"/>
+        <!-- Pétalos interiores capa 3 -->
+        <path d="M50 78 C44 70 42 60 45 52 C48 52 52 62 52 72 C51 76 50 77 50 78Z" fill="url(#rg3)" opacity=".9"/>
+        <path d="M50 78 C56 70 58 60 55 52 C52 52 48 62 48 72 C49 76 50 77 50 78Z" fill="url(#rg3)" opacity=".9"/>
+        <path d="M50 76 C46 68 46 58 50 50 C54 58 54 68 50 76Z" fill="#e8566a" opacity=".85"/>
+        <!-- Botón central -->
+        <path d="M50 74 C47 68 47 60 50 54 C51 58 52 65 51 74Z" fill="#f07080" opacity=".9"/>
+        <path d="M50 74 C53 68 53 60 50 54 C49 58 48 65 49 74Z" fill="#f9a0aa" opacity=".85"/>
+        <ellipse cx="50" cy="62" rx="6" ry="5" fill="#f9c0c8"/>
+        <ellipse cx="50" cy="61" rx="4" ry="3.5" fill="#fcd8dc"/>
+        <!-- Estambres -->
+        <circle cx="48" cy="59" r=".9" fill="#e8a030"/>
+        <circle cx="52" cy="59" r=".9" fill="#e8a030"/>
+        <circle cx="50" cy="58" r=".9" fill="#e8a030"/>
+        <circle cx="47" cy="61" r=".7" fill="#d09020"/>
+        <circle cx="53" cy="61" r=".7" fill="#d09020"/>
+        <!-- Brillos -->
+        <path d="M44 68 C42 63 43 57 46 53" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M55 70 C57 65 56 59 53 55" stroke="rgba(255,255,255,.2)" stroke-width="1" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow">23 d'abril · Sant Jordi</p>
+
+    <h1>Feliç Sant Jordi</h1>
+
+    <div class="divider" aria-hidden="true">
+      <span></span>
+      <span class="divider-icon">✦</span>
+      <span></span>
+    </div>
+
+    <p class="message">
+      Avui és el dia de les <strong>roses i els llibres</strong> <br>
+      T'envio aquest petit record perquè sàpigues que ets
+      <strong>especial per a mi</strong>, <br>
+      i que cada dia és un bon dia per compartir moments amb tu, car :p.
+    </p>
+
+    <blockquote class="quote-block">
+      <p>«Llegir és somiar amb els ulls oberts, estimar és viure amb el cor desplegat.»</p>
+      <cite>— Anònim</cite>
+    </blockquote>
+
+    <a class="btn" href="#" onclick="llancaPetals(); return false;">
+      Envia un petó
+    </a>
+
+  </article>
+
+  <footer>
+    <p>Amb tot l'amor · Sant Jordi 2026 · Noa</p>
+  </footer>
+</main>
+
+<script src="./deco.js"></script>
+
+</body>
+</html>
